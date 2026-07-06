@@ -1,0 +1,37 @@
+# Example configuration for rustbuster
+#
+# If you wish to provide persistent settings to rustbuster, rename or keep this file as
+# rustbuster-config.toml and make sure it resides in the same directory as the rustbuster binary.
+#
+# After that, uncomment any line to override the default value provided by the binary itself.
+#
+# Any setting used here can be overridden by the corresponding command line option/argument.
+#
+# url = "https://target.example"
+# wordlist = "wordlists/common.txt"
+# method = "get"
+# threads = 50
+# timeout = 5000
+# retries = 1
+# user_agent = "Rustbuster/0.1"
+# status = [200, 204, 301, 302, 307, 308, 401, 403]
+# exclude_status = [404]
+# extensions = ["php", "txt", "bak"]
+# no_color = false
+# insecure = false
+# follow_redirects = false
+# quiet = false
+# show_length = true
+# baseline = true
+# verbose = 1
+# output = "results.txt"
+#
+# headers can be specified as an inline table or as a TOML table.
+#
+# inline example
+# headers = { "Authorization" = "Bearer token", "X-Test" = "1" }
+#
+# table example
+# [headers]
+# Authorization = "Bearer token"
+# X-Test = "1"

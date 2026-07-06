@@ -1,0 +1,9 @@
+# Rust build artifacts
+/target/
+
+# Local design notes / agent docs
+/AGENTS.md
+/AGNETS.md
+
+# IDE metadata
+/.idea/

@@ -1,0 +1,18 @@
+[package]
+name = "rustbuster"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.100"
+clap = { version = "4.5.48", features = ["derive", "wrap_help"] }
+colorful = "0.3.2"
+env_logger = "0.11.8"
+futures = "0.3.31"
+itertools = "0.14.0"
+log = "0.4.28"
+reqwest = { version = "0.12.24", default-features = false, features = ["http2", "rustls-tls"] }
+serde = { version = "1.0.228", features = ["derive"] }
+tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread", "time"] }
+toml = "0.9.8"
+url = "2.5.7"
