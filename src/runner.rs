@@ -1,11 +1,12 @@
 use crate::cli::Cli;
 use crate::config::AppConfig;
-use crate::output::{emit_report, print_banner, print_config_summary};
-use crate::scanner::{build_client, scan};
+use crate::output::{ProgressRenderer, emit_report, print_banner, print_config_summary, print_hit};
+use crate::scanner::{ScanEvent, build_client, scan};
 use crate::wordlist::load_targets;
 use anyhow::{Context, Result};
 use log::{debug, info};
 use std::sync::Arc;
+use std::time::Instant;
 
 pub async fn run(cli: Cli) -> Result<()> {
     let config = AppConfig::from_cli(cli)?;
@@ -25,7 +26,26 @@ pub async fn run(cli: Cli) -> Result<()> {
         targets.len()
     );
 
-    let report = scan(client, Arc::new(config.clone()), targets).await;
+    let total_targets = targets.len();
+    let mut progress = ProgressRenderer::new(&config, total_targets);
+    let started_at = Instant::now();
+    let mut completed = 0_usize;
+
+    progress.render(0, started_at, true)?;
+
+    let report = scan(client, Arc::new(config.clone()), targets, |event| {
+        completed += 1;
+
+        if let ScanEvent::Hit(hit) = event {
+            progress.clear()?;
+            print_hit(hit, &config)?;
+        }
+
+        progress.render(completed, started_at, false)
+    })
+    .await?;
+
+    progress.finish(completed, started_at)?;
     emit_report(&report, &config)
 }
 
